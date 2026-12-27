@@ -153,6 +153,32 @@
           return n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
         }).replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     },
+    // the data a Next.js page streams into itself, joined into one string
+    flight: function (html) {
+      var out = '', re = /self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g, m;
+      while ((m = re.exec(String(html))) !== null) out += JSON.parse(m[1]);
+      return out;
+    },
+    // the first {...} or [...] that follows "key": in the text and satisfies `ok`
+    jsonAfter: function (text, key, ok) {
+      var mark = '"' + key + '":', from = 0, at;
+      while ((at = text.indexOf(mark, from)) >= 0) {
+        from = at + mark.length;
+        if (text[from] !== '{' && text[from] !== '[') continue;
+        var depth = 0, quoted = false;
+        for (var i = from; i < text.length; i++) {
+          var c = text[i];
+          if (quoted) { if (c === '\\') i++; else if (c === '"') quoted = false; }
+          else if (c === '"') quoted = true;
+          else if (c === '{' || c === '[') depth++;
+          else if ((c === '}' || c === ']') && --depth === 0) {
+            try { var v = JSON.parse(text.slice(from, i + 1)); if (!ok || ok(v)) return v; } catch (e) {}
+            break;
+          }
+        }
+      }
+      return null;
+    },
     sleep: function (ms) { return __sleep(ms); },
     uniq: function (arr) { return arr.filter(function (x, i) { return x && arr.indexOf(x) === i; }); }
   };

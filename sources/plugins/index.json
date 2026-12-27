@@ -516,5 +516,181 @@
       "latest": true,
       "search": true
     }
+  },
+  {
+    "file": "mangakakalove.js",
+    "id": "mangakakalove",
+    "name": "MangaKakalove",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://www.mangakakalove.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangabats.js",
+    "id": "mangabats",
+    "name": "MangaBats",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://www.mangabats.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangakatana.js",
+    "id": "mangakatana",
+    "name": "MangaKatana",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangakatana.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "kuramanga.js",
+    "id": "kuramanga",
+    "name": "KuraManga",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://kuramanga.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangack.js",
+    "id": "mangack",
+    "name": "Mangack",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangack.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangak.js",
+    "id": "mangak",
+    "name": "MangaK",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangak.io",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "fanfox.js",
+    "id": "fanfox",
+    "name": "MangaFox",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://fanfox.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "manganow.js",
+    "id": "manganow",
+    "name": "MangaNow",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://manganow.to",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "rocksmanga.js",
+    "id": "rocksmanga",
+    "name": "روكس مانجا",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://rocksmanga.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "asurascans.js",
+    "id": "asurascans",
+    "name": "Asura Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://asurascans.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "kaynscans.js",
+    "id": "kaynscans",
+    "name": "Kayn Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://kaynscans.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
   }
 ]
