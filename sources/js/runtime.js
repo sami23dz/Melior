@@ -143,6 +143,16 @@
       var p = Date.parse(v);
       return isNaN(p) ? 0 : p;
     },
+    // text of an HTML fragment that arrived inside data, paragraphs kept
+    plain: function (html) {
+      var named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—' };
+      return String(html || '').replace(/<\s*br\s*\/?>|<\/\s*(p|div|li|h\d)\s*>/gi, '\n').replace(/<[^>]*>/g, '')
+        .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, function (m, e) {
+          if (e.charAt(0) !== '#') return named[e.toLowerCase()] || m;
+          var n = e.charAt(1) === 'x' || e.charAt(1) === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+          return n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
+        }).replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+    },
     sleep: function (ms) { return __sleep(ms); },
     uniq: function (arr) { return arr.filter(function (x, i) { return x && arr.indexOf(x) === i; }); }
   };
@@ -264,6 +274,7 @@
     settings: {},
     get: function (url, opts) { return request(buildReq('GET', url, null, opts), opts); },
     post: function (url, body, opts) { return request(buildReq('POST', url, body == null ? '' : body, opts), opts); },
+    parse: function (html, base) { return parseHTML(html, base); },
     log: function () { /* reserved */ }
   };
 

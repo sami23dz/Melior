@@ -6,6 +6,8 @@ Engines.themesia = function (cfg) {
     next: '.hpage a.r, .pagination a.next',
     dTitle: 'h1.entry-title',
     dCover: '.thumb img',
+    dStatus: null, dAuthor: null, dArtist: null,
+    chapterName: '.chapternum', chapterDate: '.chapterdate', locked: null, securePages: false,
     dDesc: '.entry-content[itemprop=description], .desc',
     dGenre: '.mgen a, .seriestugenre a',
     chapter: '#chapterlist li'
@@ -22,7 +24,7 @@ Engines.themesia = function (cfg) {
       var href = util.attrAbs(a, 'href');
       if (!href) return;
       var id = util.path(href);
-      var title = (a.getAttribute('title') || '').trim() || util.txt(el.querySelector('.tt'));
+      var title = util.txt(el.querySelector('.tt, h3 a')) || (a.getAttribute('title') || '').trim();
       if (title && !seen[id]) { seen[id] = 1; out.push({ id: id, title: title, cover: util.img(el.querySelector('img')) }); }
     });
     return out;
@@ -52,12 +54,13 @@ Engines.themesia = function (cfg) {
   function chapters(doc) {
     var out = [];
     Array.prototype.forEach.call(doc.querySelectorAll(C.chapter), function (li) {
+      if (C.locked && (li.matches(C.locked) || li.querySelector(C.locked))) return; // behind coins
       var a = li.querySelector('a');
       var href = util.attrAbs(a, 'href');
       if (!/^https?:/.test(href) || /[{}]|%7B/i.test(href)) return;
-      var name = util.txt(li.querySelector('.chapternum')) || util.txt(a);
+      var name = util.txt(li.querySelector(C.chapterName)) || util.txt(a);
       var number = util.num(li.getAttribute('data-num'));
-      out.push({ id: util.path(href), title: name, number: number == null ? util.num(name) : number, date: util.date(util.txt(li.querySelector('.chapterdate'))) });
+      out.push({ id: util.path(href), title: name, number: number == null ? util.num(name) : number, date: util.date(util.txt(li.querySelector(C.chapterDate))) });
     });
     return out;
   }
@@ -70,6 +73,18 @@ Engines.themesia = function (cfg) {
     var sources = data.sources || [];
     for (var i = 0; i < sources.length; i++) if (sources[i].images && sources[i].images.length) return sources[i].images;
     return [];
+  }
+
+  // some skins hand the pictures out through a second request
+  async function secureImages(doc, ref) {
+    var el = doc.querySelector('#comment_post_ID');
+    if (!el || !el.value) return [];
+    var r = await ctx.post(B() + '/wp-admin/admin-ajax.php', [['action', 'get_secure_chapter_images'], ['chapter_id', el.value]],
+      { headers: { 'X-Requested-With': 'XMLHttpRequest', 'Referer': ref }, idempotent: true });
+    var data = (r.json() || {}).data || {};
+    if (data.status === 'locked') throw Object.assign(new Error('This chapter is locked by the site.'), { code: 'unsupported' });
+    var holder = ctx.parse(String(data.content || ''), ref);
+    return Array.prototype.map.call(holder.querySelectorAll('img'), util.img);
   }
 
   return {
@@ -93,9 +108,9 @@ Engines.themesia = function (cfg) {
       return {
         title: title,
         cover: util.img(doc.querySelector(C.dCover)),
-        author: info(doc, /^(author|المؤلف)/i),
-        artist: info(doc, /^(artist|الرسام)/i),
-        status: util.status(info(doc, /^(status|الحالة)/i)),
+        author: C.dAuthor ? util.txt(doc.querySelector(C.dAuthor)) : info(doc, /^(author|المؤلف)/i),
+        artist: C.dArtist ? util.txt(doc.querySelector(C.dArtist)) : info(doc, /^(artist|الرسام)/i),
+        status: util.status(C.dStatus ? util.txt(doc.querySelector(C.dStatus)) : info(doc, /^(status|الحالة)/i)),
         description: ps.length ? ps.join('\n\n') : util.txt(desc),
         genres: util.uniq(Array.prototype.map.call(doc.querySelectorAll(C.dGenre), util.txt)),
         chapters: chapters(doc),
@@ -106,7 +121,7 @@ Engines.themesia = function (cfg) {
     pages: async function (chapterId) {
       var url = B() + chapterId;
       var r = await ctx.get(url);
-      var list = readerImages(r.text);
+      var list = C.securePages ? await secureImages(r.doc(), url) : readerImages(r.text);
       if (!list.length) list = Array.prototype.map.call(r.doc().querySelectorAll('#readerarea img'), util.img);
       var out = util.uniq(list.map(function (u) { return util.abs(u, url); }))
         .filter(function (u) { return !/^data:|readerarea\.svg/.test(u); })

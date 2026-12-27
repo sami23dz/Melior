@@ -260,5 +260,261 @@
       "latest": true,
       "search": true
     }
+  },
+  {
+    "file": "azoramanga.js",
+    "id": "azoramanga",
+    "name": "Azora Manga",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://azorafly.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "hivetoons.js",
+    "id": "hivetoons",
+    "name": "Hive Toons",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://hivetoons.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "vortexscans.js",
+    "id": "vortexscans",
+    "name": "Vortex Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://vortexscans.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "qimanga.js",
+    "id": "qimanga",
+    "name": "Qi Manga",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://qimanga.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "ezmanga.js",
+    "id": "ezmanga",
+    "name": "EZmanga",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://ezmanga.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "lagoonscans.js",
+    "id": "lagoonscans",
+    "name": "Lagoon Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://lagoonscans.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "komikstation.js",
+    "id": "komikstation",
+    "name": "KomikStation",
+    "lang": "id",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://komikstation.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "athreascans.js",
+    "id": "athreascans",
+    "name": "Athrea Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://athreascans.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "lavascans.js",
+    "id": "lavascans",
+    "name": "Lava Scans",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://lavascans.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "kenmanga.js",
+    "id": "kenmanga",
+    "name": "Area Manga (Ken)",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://ar.kenmanga.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "hizomanga.js",
+    "id": "hizomanga",
+    "name": "Hizo Manga",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://hizomanga.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangagg.js",
+    "id": "mangagg",
+    "name": "MangaGG",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangagg.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "manhuaus.js",
+    "id": "manhuaus",
+    "name": "ManhuaUS",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://manhuaus.club",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangadex.js",
+    "id": "mangadex",
+    "name": "MangaDex",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://api.mangadex.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangadex-ar.js",
+    "id": "mangadex-ar",
+    "name": "MangaDex (عربي)",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://api.mangadex.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangatime.js",
+    "id": "mangatime",
+    "name": "Manga Time",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangatime.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
   }
 ]
