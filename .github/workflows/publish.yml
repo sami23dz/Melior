@@ -1,0 +1,28 @@
+# When a source changes: test it, sign all of them into sources.txt, and commit that. The app downloads it at launch.
+name: Publish sources
+on:
+  push:
+    branches: [main]
+    paths: ['sources/**', 'tools/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+concurrency: publish-sources
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd tools && npm i && npm test
+      - env:
+          SOURCES_SIGNING_KEY: ${{ secrets.SOURCES_SIGNING_KEY }}
+        run: |
+          if [ -z "$SOURCES_SIGNING_KEY" ]; then echo "::warning::SOURCES_SIGNING_KEY is not set, nothing published"; exit 0; fi
+          node tools/publish.js sources.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources.txt
+          git diff --cached --quiet || (git commit -m "Update sources" && git push)

@@ -1,0 +1,1 @@
+{"name": "melior-sources", "private": true, "scripts": {"test": "node t1.js && node t2.js && node t3.js"}, "devDependencies": {"linkedom": "^0.18.0"}}

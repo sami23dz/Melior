@@ -1,0 +1,152 @@
+[
+  {
+    "file": "manga3asq.js",
+    "id": "manga3asq",
+    "name": "3asq (عسق)",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://3asq.online",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangalek.js",
+    "id": "mangalek",
+    "name": "مانجا ليك (Mangalek)",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangaleknet.com",
+    "mirrors": [
+      "https://mangaleknet.com",
+      "https://lekmanga.online",
+      "https://like-manga.net",
+      "https://lekmanga.site",
+      "https://manga-leko.site"
+    ],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangalink.js",
+    "id": "mangalink",
+    "name": "Mangalink",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://link-manga.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangalionz.js",
+    "id": "mangalionz",
+    "name": "MangaLionz",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://lionzmanga.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangaspark.js",
+    "id": "mangaspark",
+    "name": "MangaSpark",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://sparkmanga.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangastarz.js",
+    "id": "mangastarz",
+    "name": "MangaStarz",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://starzmanga.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangaswat.js",
+    "id": "mangaswat",
+    "name": "MangaSwat",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 3,
+    "baseUrl": "https://appswat.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "teamx.js",
+    "id": "teamx",
+    "name": "Team X",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://fareeqx.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "toonily.js",
+    "id": "toonily",
+    "name": "Toonily",
+    "lang": "en",
+    "nsfw": true,
+    "version": 1,
+    "baseUrl": "https://toonily.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  }
+]
