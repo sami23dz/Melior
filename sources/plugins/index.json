@@ -148,5 +148,117 @@
       "latest": true,
       "search": true
     }
+  },
+  {
+    "file": "arenascans.js",
+    "id": "arenascans",
+    "name": "Arena Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://arenascan.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "kingofshojo.js",
+    "id": "kingofshojo",
+    "name": "King of Shojo",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://kingofshojo.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "rokari.js",
+    "id": "rokari",
+    "name": "Rokari Comics",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://rokaricomics.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "thunderscans.js",
+    "id": "thunderscans",
+    "name": "Thunder Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://en-thunderscans.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "violetmanga.js",
+    "id": "violetmanga",
+    "name": "Violet Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://violetmanga.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangaread.js",
+    "id": "mangaread",
+    "name": "MangaRead",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://www.mangaread.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "eggplants.js",
+    "id": "eggplants",
+    "name": "Eggplants",
+    "lang": "en",
+    "nsfw": true,
+    "version": 1,
+    "baseUrl": "https://eggplants.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
   }
 ]

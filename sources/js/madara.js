@@ -118,7 +118,7 @@ Engines.madara = function (cfg) {
     Array.prototype.forEach.call(doc.querySelectorAll(C.chapterItem), function (el) {
       var link = el.querySelector(C.chapterUrl);
       var href = util.attrAbs(link, 'href');
-      if (!href) return;
+      if (!href || /\/n-a\/?$/.test(href)) return; // empty placeholder rows
       var name = C.chapterName ? util.txt(el.querySelector(C.chapterName)) : util.txt(link);
       var img = el.querySelector('img:not(.thumb)');
       var spanA = el.querySelector('span a');

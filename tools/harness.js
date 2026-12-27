@@ -22,7 +22,7 @@ function makeSource(id, routes, challenge = async () => false) {
     __sleep: (ms) => new Promise(r => setTimeout(r, Math.min(ms, 5))),
     __challenge: challenge,
     __http: async (j) => { const req = JSON.parse(j); log.push(req.method + ' ' + req.url + (req.body ? ' ' + req.body : ''));
-      const r = routes(req); return JSON.stringify(r || { status: 404, url: req.url, text: '', headers: {} }); },
+      const r = await routes(req); return JSON.stringify(r || { status: 404, url: req.url, text: '', headers: {} }); },
   });
   vm.createContext(sb);
   vm.runInContext(fs.readFileSync(A + 'js/runtime.js', 'utf8'), sb);
