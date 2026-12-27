@@ -692,5 +692,151 @@
       "latest": true,
       "search": true
     }
+  },
+  {
+    "file": "mangaball.js",
+    "id": "mangaball",
+    "name": "MangaBall",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangaball.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangadot.js",
+    "id": "mangadot",
+    "name": "MangaDot",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangadot.net",
+    "mirrors": [
+      "https://mangadot.to"
+    ],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "weebcentral.js",
+    "id": "weebcentral",
+    "name": "Weeb Central",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://weebcentral.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "demonicscans.js",
+    "id": "demonicscans",
+    "name": "Demonic Scans",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://demonicscans.org",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangabolt.js",
+    "id": "mangabolt",
+    "name": "MangaBolt",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangabolt.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "mangadar.js",
+    "id": "mangadar",
+    "name": "مانجا دار",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://mangadar.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "rawkuma.js",
+    "id": "rawkuma",
+    "name": "Rawkuma",
+    "lang": "ja",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://rawkuma.net",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "kencomics.js",
+    "id": "kencomics",
+    "name": "Ken Comics",
+    "lang": "en",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://kencomics.com",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
+  },
+  {
+    "file": "onma.js",
+    "id": "onma",
+    "name": "مانجا اون لاين",
+    "lang": "ar",
+    "nsfw": false,
+    "version": 1,
+    "baseUrl": "https://www.onma.me",
+    "mirrors": [],
+    "note": "",
+    "settings": [],
+    "caps": {
+      "latest": true,
+      "search": true
+    }
   }
 ]
