@@ -6,7 +6,7 @@ const pageProps = async path => {
   const d = (await ctx.get(B() + path, { headers: { 'Referer': B() + '/' } })).doc();
   const s = d.querySelector('script#__NEXT_DATA__');
   if (!s) throw fail('parse', 'The site returned a page this source could not read.');
-  return JSON.parse(s.textContent).props.pageProps;
+  return JSON.parse(s.innerHTML).props.pageProps;
 };
 const names = list => (list || []).map(x => x.name).filter(Boolean);
 

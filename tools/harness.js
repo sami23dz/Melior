@@ -1,6 +1,11 @@
 const fs = require('fs'), vm = require('vm');
 const { parseHTML } = require('linkedom');
 const A = require('path').join(__dirname, '../sources/');
+function textOf(node) {
+  if (node.nodeType === 3) return node.nodeValue;
+  if (/^(script|style)$/i.test(node.nodeName)) return '';
+  return [...node.childNodes].filter(c => c.nodeType === 1 || c.nodeType === 3).map(textOf).join('');
+}
 function makeSource(id, routes, challenge = async () => false) {
   const handles = []; const reg = (n) => { handles.push(n); return handles.length - 1; };
   const sb = { console, JSON, Promise, Date, Math, RegExp, Array, Object, String, Number, Error, encodeURIComponent, decodeURIComponent, parseFloat, parseInt, isFinite, isNaN, Function };
@@ -12,7 +17,8 @@ function makeSource(id, routes, challenge = async () => false) {
     __d_qsa: (h, s) => JSON.stringify([...handles[h].querySelectorAll(s)].map(reg)),
     __d_has: (h, n) => handles[h].hasAttribute(n),
     __d_attr: (h, n) => handles[h].getAttribute(n) || '',
-    __d_text: (h) => handles[h].textContent || '',
+    // like the app's parser: script and style contents are data, not text (read them with innerHTML)
+    __d_text: (h) => textOf(handles[h]),
     __d_own: (h) => [...handles[h].childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(''),
     __d_matches: (h, s) => handles[h].matches ? handles[h].matches(s) : false,
     __d_closest: (h, s) => { const e = handles[h].closest(s); return e ? reg(e) : -1; },
