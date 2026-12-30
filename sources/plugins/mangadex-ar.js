@@ -7,6 +7,9 @@ const SIZE = 24;
 
 const get = async path => (await ctx.get(API + path.replace(/\[\]/g, '%5B%5D').replace(/\[(\w+)\]/g, '%5B$1%5D'), HEADERS)).json();
 const text = o => (o && (o[LANG] || o.en || o['ja-ro'] || o[Object.keys(o)[0]])) || '';
+// Many series are filed under their romanised name; the readable one is then among the alternative titles.
+const named = (a, l) => a.title[l] || ((a.altTitles || []).find(t => t[l]) || {})[l];
+const titleOf = a => named(a, LANG) || named(a, 'en') || text(a.title);
 const rel = (m, type) => (m.relationships || []).filter(r => r.type === type && r.attributes);
 const cover = m => { const c = rel(m, 'cover_art')[0]; return c ? 'https://uploads.mangadex.org/covers/' + m.id + '/' + c.attributes.fileName + '.512.jpg' : ''; };
 
@@ -14,13 +17,13 @@ async function list(page, order, query) {
   const d = await get('/manga?limit=' + SIZE + '&offset=' + (page - 1) * SIZE + '&includes[]=cover_art&availableTranslatedLanguage[]=' + LANG +
     '&hasAvailableChapters=true' + RATINGS + (order ? '&order[' + order + ']=desc' : '') + (query ? '&title=' + encodeURIComponent(query) : ''));
   return {
-    items: d.data.map(m => ({ id: '/manga/' + m.id, title: text(m.attributes.title), cover: cover(m) })),
+    items: d.data.map(m => ({ id: '/manga/' + m.id, title: titleOf(m.attributes), cover: cover(m) })),
     hasNext: page * SIZE < d.total
   };
 }
 
 registerSource({
-  id: ID, name: NAME, lang: LANG, version: 1,
+  id: ID, name: NAME, lang: LANG, version: 2,
   baseUrl: API,
 
   popular: page => list(page, 'followedCount'),
@@ -47,7 +50,7 @@ registerSource({
       if (offset + 500 >= d.total) break;
     }
     return {
-      title: text(a.title),
+      title: titleOf(a),
       cover: cover(m),
       author: rel(m, 'author').map(r => r.attributes.name).join(', '),
       artist: rel(m, 'artist').map(r => r.attributes.name).join(', '),
