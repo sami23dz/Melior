@@ -1,6 +1,21 @@
 {
   "announcements": [
     {
+      "id": "update-0.7.0",
+      "date": "2027-01-01",
+      "type": "update",
+      "important": true,
+      "title": {
+        "en": "MelioReader 0.7.0: a whole new app",
+        "ar": "MelioReader 0.7.0: تطبيق جديد بالكامل"
+      },
+      "body": {
+        "en": "MelioReader has been rebuilt as a native app: a new design, a faster reader, and you choose which sources to use.\n\nSAVE YOUR LIBRARY BEFORE YOU UPDATE. The new version does not bring it over by itself:\n1. In Settings, find Backup and press Export, then Save as file.\n2. Update the app.\n3. In the new app, open Settings > Backup > Import backup and pick that file.\n4. Open Sources and add the ones you read from.\n\nDownloaded chapters need to be downloaded again.",
+        "ar": "أعيد بناء MelioReader كتطبيق أصلي: تصميم جديد، وقارئ أسرع، وأنت تختار المصادر التي تستخدمها.\n\nاحفظ مكتبتك قبل التحديث، لأن النسخة الجديدة لا تنقلها تلقائيا:\n1. من الإعدادات، افتح النسخ الاحتياطي واضغط تصدير ثم حفظ كملف.\n2. حدّث التطبيق.\n3. في التطبيق الجديد افتح الإعدادات ثم النسخ الاحتياطي ثم استيراد نسخة احتياطية واختر الملف.\n4. افتح المصادر وأضف التي تقرأ منها.\n\nالفصول المنزّلة تحتاج إلى تنزيلها من جديد."
+      },
+      "maxVersion": "0.6.99"
+    },
+    {
       "id": "2026-11-update-0-1-25",
       "date": "2026-11-30",
       "type": "update",
@@ -60,12 +75,13 @@
     }
   ],
   "update": {
-    "version": "0.1.25",
-    "url": "https://github.com/sami23dz/Melior/releases/download/v0.1.25/melioreader-0.1.25.apk",
-    "sha256": "4ae50e82c90be2abc73417600645333725bb578c3b1d54836b58140c5e1f5798",
-    "size": 457666,
+    "version": "0.7.0",
+    "url": "https://github.com/sami23dz/Melior/releases/download/v0.7.0/melioreader-0.7.0.apk",
+    "sha256": "d11081c363e91a6e20f4c9630a4b35ac61fec3974841c2a8071df7984f5f8aa8",
+    "size": 5732377,
     "notes": {
-      "en": "+Performance optimization"
+      "en": "Save your library first: Settings > Backup > Export. The new version does not bring it over by itself; import the file after updating, then add your sources.\n\nNew: a fully rebuilt native app, new design, faster reader, pick your own sources.",
+      "ar": "احفظ مكتبتك أولا: الإعدادات ثم النسخ الاحتياطي ثم تصدير. النسخة الجديدة لا تنقلها تلقائيا؛ استورد الملف بعد التحديث ثم أضف مصادرك.\n\nالجديد: تطبيق أصلي أعيد بناؤه، تصميم جديد، قارئ أسرع، واختيار المصادر."
     }
   }
 }
